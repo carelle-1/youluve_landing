@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouLuve - L'app pour trouver l'amour</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="icon" href="asset\love1.png" type="asset/png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="particles-canvas"></canvas>
+    
+    <nav class="navbar">
+        <div class="nav-logo">
+            <img src="asset\youluve1.png" alt="YouLuve">
+        </div>
+        <div class="nav-links">
+            <a href="#features" class="nav-center">
+                <span class="nav-icon"><img src="asset\fonctionnement.png" alt="Fonctionnalités"></span>
+                <strong>Fonctionnalités</strong>
+            </a>
+            <a href="comment.html" class="nav-center">
+                <span class="nav-icon"><img src="asset\3916693.png" alt="Comment ça marche"></span>
+                <strong>Comment ça marche</strong>
+            </a>
+            <!-- <a href="confidentialite.html" class="nav-center">
+                <span class="nav-icon"><img src="asset\3917591.png" alt="Confidentialité"></span>
+                <strong>Confidentialité</strong>
+            </a> -->
+            <a href="#download" class="btn-download">Télécharger</a>
+        </div>
+        <button class="mobile-menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-bg">
+            <div class="bg-gradient"></div>
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+            </div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-text">
+                
+                
+                <h1 data-aos="fade-up" data-delay="100">
+                    Trouve <span class="gradient-text">l'amour</span><br>
+                    avec <span class="brand-name">YouLuve</span>
+                </h1>
+                
+                <p class="hero-subtitle" data-aos="fade-up" data-delay="200" style="font-family: Arista Pro Alternate;">
+                    Rejoins des milliers de célibataires qui ont trouvé leur âme sœur. 
+                    Une expérience unique pour des rencontres authentiques.
+                </p>
+                
+                <div class="hero-ctas download-buttons" data-aos="fade-up" data-delay="300">
+                    <a href="https://play.google.com/store/apps/details?id=youluve.com"  class="btn-primary btn-download-app store-btn btn-play-circle">
+                        <img src="asset\play_store.png" alt="Play Store">
+                        <span style="font-family: Arista Pro Alternate;">Telecharger sur Play Store</span>
+                    </a>
+                    <a href="https://play.google.com/store/apps/details?id=youluve.com" class="btn-secondary btn-download-app store-btn store-btn-ios">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.665 16.395c-.28.64-.613 1.228-1.002 1.763-.53.738-.963 1.248-1.299 1.53-.521.463-1.08.7-1.676.714-.428 0-.945-.123-1.548-.37-.605-.245-1.162-.368-1.674-.368-.536 0-1.111.123-1.726.368-.615.247-1.112.377-1.491.389-.572.024-1.142-.22-1.71-.733-.361-.307-.814-.834-1.357-1.582-.583-.801-1.063-1.73-1.441-2.788-.405-1.144-.608-2.251-.608-3.322 0-1.227.265-2.287.795-3.18.416-.715.97-1.28 1.661-1.694a4.445 4.445 0 012.24-.645c.44 0 1.018.137 1.736.407.716.272 1.176.409 1.381.409.153 0 .674-.163 1.562-.489.839-.302 1.547-.427 2.124-.379 1.562.126 2.734.742 3.515 1.848-1.397.846-2.089 2.032-2.077 3.555.012 1.187.444 2.176 1.296 2.963.386.369.818.653 1.299.852-.104.302-.214.594-.33.872zM15.828 2.203c0 .931-.339 1.8-1.019 2.607-.82.96-1.813 1.514-2.891 1.427a2.896 2.896 0 01-.021-.356c0-.894.39-1.851 1.083-2.636.346-.397.786-.727 1.319-.992.532-.259 1.034-.402 1.505-.43.016.126.024.253.024.38z"/></svg>
+                        <span style="font-family: Arista Pro Alternate;">Telecharger sur App Store</span>
+                    </a>
+                </div>
+
+                <div class="hero-stats" data-aos="fade-up" data-delay="400">
+                    <div class="stat-card">
+                        <span class="stat-num">100+</span>
+                        <span class="stat-label">téléchargements</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-num">20+</span>
+                        <span class="stat-label">couples formés</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-num">4.9★</span>
+                        <span class="stat-label">note</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-visual" data-aos="zoom-in" data-delay="200">
+                <div class="phone-wrapper">
+                    <div class="phone-frame">
+                        <div class="phone-notch"></div>
+                        <div class="phone-screen">
+                            <img src="asset\accueil.jpeg" alt="YouLuve App" class="app-screenshot">
+                        </div>
+                    </div>
+                    
+                    <div class="floating-elements">
+                        <div class="float-card card-1" data-float="1">
+                            <span>faire un love check</span>
+                        </div>
+                        <div class="float-card card-2" data-float="2">
+                            <span>faire un chat</span>
+                        </div>
+                        <div class="float-card card-3" data-float="3">
+                            <span> voir sa personnalité</span>
+                        </div>
+                    </div>
+                    
+                    <div class="ring-glow"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator" data-aos="fade-up" data-delay="500">
+            <div class="mouse-icon">
+                <div class="wheel"></div>
+            </div>
+        </div>
+    </header>
+
+    <section class="messages-preview">
+        <div class="messages-bg"></div>
+        
+        <div class="chat-showcase">
+            <div class="phone-mockup">
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <img src="asset\home.png" alt="YouLuve Chat">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="floating-profiles">
+                <div class="profile-float pink-profile">
+                    <img src="asset/fille.png" alt="Profil rose">
+                    <span class="profile-name">Marie</span>
+                    <span class="profile-msg">Salut! Tu es magnifique 👀</span>
+                </div>
+                <div class="profile-float blue-profile">
+                    <img src="asset/homme.png" alt="Profil bleu">
+                    <span class="profile-name">Thomas</span>
+                    <span class="profile-msg">Merci! Tu es trop mignon 😍</span>
+                </div>
+                <div class="profile-float pink-profile-2">
+                    <img src="asset/fille1.png" alt="Profil rose">
+                    <span class="profile-name">Léa</span>
+                    <span class="profile-msg">Ton sourire est adorable💫</span>
+                </div>
+                <div class="profile-float blue-profile-2">
+                    <img src="asset/homme1.png" alt="Profil bleu">
+                    <span class="profile-name">Alex</span>
+                    <span class="profile-msg">On sortira demain? ☕</span>
+                </div>
+                <div class="profile-float pink-profile-3">
+                    <img src="asset/fille2.png" alt="Profil rose">
+                    <span class="profile-name">Sophie</span>
+                    <span class="profile-msg">Je t'ai liké! ❤️</span>
+                </div>
+                <div class="profile-float blue-profile-3">
+                    <img src="asset/homme2.png" alt="Profil bleu">
+                    <span class="profile-name">Lucas</span>
+                    <span class="profile-msg">Tu me plais beaucoup 😘</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     
+        <div class="showcase-slider">
+            <div class="slide-track">
+                <div class="slide-item">
+                    <div class="phone-frame">
+                        <div class="phone-screen">
+                            <img src="asset/accueil.png" alt="Accueil">
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-item">
+                    <div class="phone-frame">
+                        <div class="phone-screen">
+                            <img src="asset/chat.png" alt="Chat">
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-item">
+                    <div class="phone-frame">
+                        <div class="phone-screen">
+                            <img src="asset/home.png" alt="Home">
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-item">
+                    <div class="phone-frame">
+                        <div class="phone-screen">
+                            <img src="asset/profil.png" alt="Profil">
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-item">
+                    <div class="phone-frame">
+                        <div class="phone-screen">
+                            <img src="asset/accueil.png" alt="Accueil">
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-item">
+                    <div class="phone-frame">
+                        <div class="phone-screen">
+                            <img src="asset/chat.png" alt="Chat">
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-item">
+                    <div class="phone-frame">
+                        <div class="phone-screen">
+                            <img src="asset/home.png" alt="Home">
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-item">
+                    <div class="phone-frame">
+                        <div class="phone-screen">
+                            <img src="asset/profil.png" alt="Profil">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="features-bg">
+            <div class="grid-pattern"></div>
+        </div>
+        
+        <div class="section-header" data-aos="fade-up">
+            <h2>Pourquoi <span class="gradient-text">YouLuve</span>?</h2>
+            <p>Une nouvelle façon de trouver l'amour</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card" data-aos="fade-up" data-delay="0">
+                <div class="feature-glass">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21a9 9 0 110-18 9 9 0 010 18z"/><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="3"/></svg>
+                    </div>
+                    <h3>Matching IA</h3>
+                    <p>Notre intelligence artificielle analyse vos centres d'intérêt pour vous proposer des profils compatibles.</p>
+                </div>
+            </div>
+            
+            <div class="feature-card" data-aos="fade-up" data-delay="100">
+                <div class="feature-glass">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                    </div>
+                    <h3>Profils Vérifiés</h3>
+                    <p>Chaque profil est vérifié pour garantir des rencontres authentiques et sécurisées.</p>
+                </div>
+            </div>
+            
+            <div class="feature-card" data-aos="fade-up" data-delay="200">
+                <div class="feature-glass">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                    </div>
+                    <h3>Chat Illimité</h3>
+                    <p>Discutez en toute liberté avec vos matches sans limite de messages.</p>
+                </div>
+            </div>
+            
+            <div class="feature-card" data-aos="fade-up" data-delay="300">
+                <div class="feature-glass">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                    </div>
+                    <h3>Fun & Jeux</h3>
+                    <p>Découvrez des fonctionnalités amusantes comme les Stories et les mini-jeux.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="matches">
+        <div class="matches-bubble"></div>
+        <div class="matches-bubble"></div>
+        <div class="matches-bubble"></div>
+        <div class="matches-bubble"></div>
+        <div class="matches-bubble"></div>
+        <div class="matches-bubble"></div>
+        <div class="matches-bubble"></div>
+        <div class="matches-bubble"></div>
+        <div class="matches-bubble"></div>
+        <div class="matches-bubble"></div>
+        <div class="matches-bubble"></div>
+        <div class="matches-bubble"></div>
+        <div class="matches-bubble"></div>
+        <div class="matches-bubble"></div>
+        <div class="matches-bubble"></div>
+        <div class="matches-bubble"></div>
+        <div class="matches-bubble"></div>
+        <div class="matches-bubble"></div>
+        <div class="matches-bubble"></div>
+        <div class="matches-bubble"></div>
+        <div class="matches-header" data-aos="fade-up">
+            <h2>Des millions de <span class="gradient-text">matches</span></h2>
+        </div>
+                <div class="matches-carousel">
+            <div class="carousel-track">
+                <div class="match-card" data-tilt data-compat="98%">
+                    <img src="asset/fille.png" alt="Match">
+                    <span class="match-name">Sophie</span>
+                    <span class="match-status online"></span>
+                </div>
+                <div class="match-card" data-tilt data-compat="95%">
+                    <img src="asset/homme.png" alt="Match">
+                    <span class="match-name">Emma</span>
+                </div>
+                <div class="match-card" data-tilt data-compat="92%">
+                    <img src="asset/fille1.png" alt="Match">
+                    <span class="match-name">Léa</span>
+                </div>
+                <div class="match-card" data-tilt data-compat="89%">
+                    <img src="asset/homme1.png" alt="Match">
+                    <span class="match-name">Idriss</span>
+                </div>
+                <div class="match-card" data-tilt data-compat="87%">
+                    <img src="asset/fille2.png" alt="Match">
+                    <span class="match-name">Anna</span>
+                </div>
+                <div class="match-card" data-tilt data-compat="85%">
+                    <img src="asset/homme2.png" alt="Match">
+                    <span class="match-name">Michel</span>
+                </div>
+                <div class="match-card" data-tilt data-compat="93%">
+                    <img src="asset/fille3.png" alt="Match">
+                    <span class="match-name">Emerance</span>
+                </div>
+                <div class="match-card" data-tilt data-compat="91%">
+                    <img src="asset/homme3.png" alt="Match">
+                    <span class="match-name">Josué</span>
+                </div>
+                <div class="match-card" data-tilt data-compat="88%">
+                    <img src="asset/fille4.png" alt="Match">
+                    <span class="match-name">Carla</span>
+                </div>
+                <div class="match-card" data-tilt data-compat="86%">
+                    <img src="asset/homme4.png" alt="Match">
+                    <span class="match-name">Paul</span>
+                </div>
+                <div class="match-card" data-tilt data-compat="94%">
+                    <img src="asset/fille5.png" alt="Match">
+                    <span class="match-name">Daniel</span>
+                </div>
+                <!-- <div class="match-card" data-tilt data-compat="90%">
+                    <img src="asset/homme7.png" alt="Match">
+                    <span class="match-name">Mathéo</span>
+                </div> -->
+                <div class="match-card" data-tilt data-compat="84%">
+                    <img src="asset/homme.png" alt="Match">
+                    <span class="match-name">Remond</span>
+                </div>
+                <div class="match-card" data-tilt data-compat="82%">
+                    <img src="asset/fille6.png" alt="Match">
+                    <span class="match-name">Danielle</span>
+                </div>
+                <div class="match-card" data-tilt data-compat="96%">
+                    <img src="asset/homme.png" alt="Match">
+                    <span class="match-name">Laurant</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="matches-cta">
+            <a href="https://play.google.com/store/apps/details?id=youluve.com" class="btn-inscrire">S'inscrire</a>
+        </div>
+    </section>
+
+    <!-- <section class="stories" id="stories">
+        <div class="section-header" data-aos="fade-up">
+            <h2>Ils ont trouvé <span class="gradient-text">l'amour</span></h2>
+            <p>Découvrez les histoires de nos couples</p>
+        </div>
+        
+        <div class="stories-grid">
+            <div class="story-card" data-aos="fade-left">
+                <div class="story-quote">
+                    <span class="quote-icon">❤️</span>
+                    <p>"On s'est rencontrés sur YouLuve il y a 6 mois. Aujourd'hui on vit ensemble et on est les plus heureux!"</p>
+                </div>
+                <div class="story-author">
+                    <div class="author-avatar">
+                        <img src="asset/couple.png" alt="Sophie & Marc">
+                    </div>
+                    <div class="author-info">
+                        <span class="author-name">Sophie & Marc</span>
+                        <span class="author-loc">Paris</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="story-card featured" data-aos="zoom-in">
+                <div class="story-quote">
+                    <span class="quote-icon">💕</span>
+                    <p>"YouLuve a changé ma vie. J'ai trouvé l'homme de mes rêves en juste 2 semaines. Merci!"</p>
+                </div>
+                <div class="story-author">
+                    <div class="author-avatar">
+                        <img src="asset/couple1.png" alt="Léa & Thomas">
+                    </div>
+                    <div class="author-info">
+                        <span class="author-name">Léa & Thomas</span>
+                        <span class="author-loc">Lyon</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="story-card" data-aos="fade-right">
+                <div class="story-quote">
+                    <span class="quote-icon">💗</span>
+                    <p>"L'application est super intuitive et les matches sont vraiment de qualité. Je recommande à 100%!"</p>
+                </div>
+                <div class="story-author">
+                    <div class="author-avatar">
+                        <img src="asset/couple3.png" alt="Emma & Lucas">
+                    </div>
+                    <div class="author-info">
+                        <span class="author-name">Emma & Lucas</span>
+                        <span class="author-loc">Marseille</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+    <section class="cta" id="download">
+        <div class="cta-wave-top">
+            <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+                <path d="M0,0 L1440,0 L1440,50 C1260,100 1080,0 720,50 C360,100 0,50 0,50 Z" fill="#E85A24"></path>
+            </svg>
+        </div>
+        <div class="cta-bg">
+            <div class="cta-particles">
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+        </div>
+        <div class="cta-content" data-aos="zoom-in">
+            <h2>Prêt à trouver <span>l'amour</span>?</h2>
+            <p>Télécharge YouLuve gratuitement et commence ton aventure.</p>
+            
+            <div class="cta-qr-section">
+                <div class="qr-code">
+                    <!--<div class="qr-pattern">-->
+                        <!--<div class="dark"></div><div class="dark"></div><div class="dark"></div><div class="dark"></div><div class="dark"></div><div class="dark"></div><div class="dark"></div>-->
+                        <!--<div class="dark"></div><div class="white"></div><div class="white"></div><div class="white"></div><div class="white"></div><div class="white"></div><div class="dark"></div>-->
+                        <!--<div class="dark"></div><div class="white"></div><div class="dark"></div><div class="dark"></div><div class="dark"></div><div class="white"></div><div class="dark"></div>-->
+                        <!--<div class="dark"></div><div class="white"></div><div class="dark"></div><div class="white"></div><div class="dark"></div><div class="white"></div><div class="dark"></div>-->
+                        <!--<div class="dark"></div><div class="white"></div><div class="dark"></div><div class="dark"></div><div class="dark"></div><div class="white"></div><div class="dark"></div>-->
+                        <!--<div class="dark"></div><div class="white"></div><div class="white"></div><div class="white"></div><div class="white"></div><div class="white"></div><div class="dark"></div>-->
+                        <!--<div class="dark"></div><div class="dark"></div><div class="dark"></div><div class="dark"></div><div class="dark"></div><div class="dark"></div><div class="dark"></div>-->
+                            <img src="asset/frame.png" alt="QR Code YouLuve" class="qr-image">
+                    <!--</div>-->
+                </div>
+                
+            </div>
+            
+            <div class="cta-buttons download-buttons">
+                <a href="https://play.google.com/store/apps/details?id=youluve.com" class="btn-primary btn-large store-btn btn-play-circle">
+                    <img src="asset\play_store.png" alt="Play Store">
+                    <span>Telecharger sur Play Store</span>
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=youluve.com" class="btn-secondary btn-large store-btn store-btn-ios">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.665 16.395c-.28.64-.613 1.228-1.002 1.763-.53.738-.963 1.248-1.299 1.53-.521.463-1.08.7-1.676.714-.428 0-.945-.123-1.548-.37-.605-.245-1.162-.368-1.674-.368-.536 0-1.111.123-1.726.368-.615.247-1.112.377-1.491.389-.572.024-1.142-.22-1.71-.733-.361-.307-.814-.834-1.357-1.582-.583-.801-1.063-1.73-1.441-2.788-.405-1.144-.608-2.251-.608-3.322 0-1.227.265-2.287.795-3.18.416-.715.97-1.28 1.661-1.694a4.445 4.445 0 012.24-.645c.44 0 1.018.137 1.736.407.716.272 1.176.409 1.381.409.153 0 .674-.163 1.562-.489.839-.302 1.547-.427 2.124-.379 1.562.126 2.734.742 3.515 1.848-1.397.846-2.089 2.032-2.077 3.555.012 1.187.444 2.176 1.296 2.963.386.369.818.653 1.299.852-.104.302-.214.594-.33.872zM15.828 2.203c0 .931-.339 1.8-1.019 2.607-.82.96-1.813 1.514-2.891 1.427a2.896 2.896 0 01-.021-.356c0-.894.39-1.851 1.083-2.636.346-.397.786-.727 1.319-.992.532-.259 1.034-.402 1.505-.43.016.126.024.253.024.38z"/></svg>
+                    <span>Telecharger sur App Store</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-wave">
+            <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+                <path d="M0,50 C360,100 720,0 1080,50 C1260,75 1380,75 1440,50 L1440,100 L0,100 Z"></path>
+            </svg>
+        </div>
+        <div class="footer-content">
+            <div class="footer-top">
+                <div class="footer-logo" data-aos="fade-up">
+                    <img src="asset/love1.png" alt="YouLuve">
+                </div>
+                
+                <div class="footer-links" data-aos="fade-up" data-delay="100">
+                    <div class="footer-main-links">
+                        <a href="#features">Fonctionnalités</a>
+                        <a href="comment.html">Comment ça marche</a>
+                    </div>
+                    <div class="footer-legal-links">
+                        <a href="conditions.html">Condition d'utilisation</a>
+                        <a href="confidentialite.html">Politique de confidentialité</a>
+                        <a href="cookies.html">Politique d'utilisation des cookies</a>
+                    </div>
+                </div>
+                
+                <div class="footer-social">
+                    <a href="https://www.facebook.com/youluve" target="_blank" class="social-btn facebook-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="footer-realise">Réalisé par <a href="https://ghostroar.com" target="_blank">ghostroar.com</a> <span class="footer-separator">|</span> <span class="footer-copyright">© 2026 YouLuve. Tous droits réservés.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <script>
+        // Particles Canvas Animation
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.5;
+                this.opacity = Math.random() * 0.5 + 0.2;
+                this.color = `rgba(233, 30, 99, ${this.opacity})`;
+            }
+            
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+            
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+        
+        for (let i = 0; i < 80; i++) {
+            particles.push(new Particle());
+        }
+        
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        
+        animateParticles();
+        
+        window.addEventListener('scroll', () => {
+            particles.forEach(p => p.updateColor());
+        });
+        
+        // Intersection Observer for Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('aos-animate');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('[data-aos]').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Custom Cursor
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        
+        let cursorX = 0, cursorY = 0;
+        let outlineX = 0, outlineY = 0;
+        
+        document.addEventListener('mousemove', (e) => {
+            cursorX = e.clientX;
+            cursorY = e.clientY;
+            
+            cursorDot.style.left = cursorX + 'px';
+            cursorDot.style.top = cursorY + 'px';
+        });
+        
+        function animateCursor() {
+            outlineX += (cursorX - outlineX) * 0.15;
+            outlineY += (cursorY - outlineY) * 0.15;
+            
+            cursorOutline.style.left = outlineX + 'px';
+            cursorOutline.style.top = outlineY + 'px';
+            
+            requestAnimationFrame(animateCursor);
+        }
+        
+        animateCursor();
+        
+        // Tilt Effect for Cards
+        function attachTiltEffect(card) {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+            });
+        }
+
+        document.querySelectorAll('[data-tilt]').forEach(card => {
+            attachTiltEffect(card);
+        });
+        
+        // Navbar Scroll Effect
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            
+            lastScroll = currentScroll;
+        });
+        
+        // Mobile Menu Toggle
+        const navLinks = document.querySelector('.nav-links');
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+
+        function toggleMenu() {
+            if (!navLinks || !mobileMenuBtn) return;
+
+            const isOpen = navLinks.classList.toggle('active');
+            mobileMenuBtn.classList.toggle('active', isOpen);
+            mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        }
+
+        document.addEventListener('click', (event) => {
+            if (!navLinks || !mobileMenuBtn) return;
+            if (window.innerWidth > 768) return;
+
+            const clickedInsideMenu = navLinks.contains(event.target);
+            const clickedMenuButton = mobileMenuBtn.contains(event.target);
+
+            if (!clickedInsideMenu && !clickedMenuButton) {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.classList.remove('active');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        navLinks?.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth > 768) return;
+                navLinks.classList.remove('active');
+                mobileMenuBtn?.classList.remove('active');
+                mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                navLinks?.classList.remove('active');
+                mobileMenuBtn?.classList.remove('active');
+                mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+            }
+        });
+        
+        // Floating Cards Animation
+        document.querySelectorAll('[data-float]').forEach(card => {
+            const delay = card.dataset.float * 0.5;
+            card.style.animationDelay = delay + 's';
+        });
+        
+        // Add loading complete class
+        window.addEventListener('load', () => {
+            document.body.classList.add('loaded');
+        });
+        
+        // Matches Carousel - Infinite loop with seamless wrap
+        const matchesCarousel = document.querySelector('.matches-carousel');
+        const carouselTrack = document.querySelector('.carousel-track');
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        let carouselOffset = 0;
+        let singleSetWidth = 0;
+        let carouselAnimationId = null;
+        let lastFrameTime = 0;
+        const carouselSpeed = 55;
+
+        function stepCarousel(timestamp) {
+            if (!carouselTrack || prefersReducedMotion) return;
+
+            if (!lastFrameTime) {
+                lastFrameTime = timestamp;
+            }
+
+            const delta = (timestamp - lastFrameTime) / 1000;
+            lastFrameTime = timestamp;
+            carouselOffset -= carouselSpeed * delta;
+
+            if (Math.abs(carouselOffset) >= singleSetWidth) {
+                carouselOffset += singleSetWidth;
+            }
+
+            carouselTrack.style.transform = `translateX(${carouselOffset}px)`;
+            carouselAnimationId = requestAnimationFrame(stepCarousel);
+        }
+
+        function setupInfiniteMatchesCarousel() {
+            if (!matchesCarousel || !carouselTrack) return;
+
+            if (carouselAnimationId) {
+                cancelAnimationFrame(carouselAnimationId);
+            }
+
+            carouselTrack.querySelectorAll('[data-clone="true"]').forEach(card => card.remove());
+            carouselTrack.style.transform = 'translateX(0)';
+            carouselOffset = 0;
+            lastFrameTime = 0;
+
+            const originalCards = Array.from(
+                carouselTrack.querySelectorAll('.match-card:not([data-clone="true"])')
+            );
+
+            if (!originalCards.length) return;
+
+            const trackStyles = window.getComputedStyle(carouselTrack);
+            const gap = parseFloat(trackStyles.gap || trackStyles.columnGap || 0);
+            singleSetWidth = carouselTrack.scrollWidth + gap;
+
+            while (carouselTrack.scrollWidth < matchesCarousel.offsetWidth + singleSetWidth) {
+                originalCards.forEach(card => {
+                    const clone = card.cloneNode(true);
+                    clone.dataset.clone = 'true';
+                    clone.setAttribute('aria-hidden', 'true');
+                    carouselTrack.appendChild(clone);
+                    attachTiltEffect(clone);
+                });
+            }
+
+            if (!prefersReducedMotion) {
+                carouselAnimationId = requestAnimationFrame(stepCarousel);
+            }
+        }
+
+        let carouselResizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(carouselResizeTimeout);
+            carouselResizeTimeout = setTimeout(setupInfiniteMatchesCarousel, 150);
+        });
+
+        setupInfiniteMatchesCarousel();
+        
+        // Slide animation fix
+        const slideTrack = document.querySelector('.slide-track');
+        
+        if (slideTrack) {
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    slideTrack.classList.add('visible');
+                }, 100);
+            });
+        }
+    </script>
+</body>
+</html>

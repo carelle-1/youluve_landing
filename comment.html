@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comment ça marche - YouLuve</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #E91E63;
+            --primary-light: #F48FB1;
+            --orange: #FF6B35;
+            --white: #FFFFFF;
+            --bg-cream: #FFF8F5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(180deg, #FFF8F5 0%, #FFE4E1 100%);
+            color: #1A1A1A;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .how-header {
+            min-height: 40vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 6% 40px;
+            background: linear-gradient(135deg, #E91E63 0%, #FF6B35 50%, #FF4081 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .how-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.1) 0%, transparent 40%);
+            animation: bgShift 8s ease-in-out infinite;
+        }
+        
+        @keyframes bgShift {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            animation: heartFloat 6s ease-in-out infinite;
+            opacity: 0.6;
+        }
+        
+        .heart:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .heart:nth-child(2) { top: 20%; right: 15%; animation-delay: 1s; }
+        .heart:nth-child(3) { bottom: 20%; left: 20%; animation-delay: 2s; }
+        .heart:nth-child(4) { bottom: 15%; right: 10%; animation-delay: 1.5s; }
+        .heart:nth-child(5) { top: 40%; left: 5%; animation-delay: 0.5s; }
+        .heart:nth-child(6) { top: 30%; right: 8%; animation-delay: 1.5s; }
+        
+        @keyframes heartFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+            50% { transform: translateY(-30px) rotate(10deg); opacity: 1; }
+        }
+        
+        .phone-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--white);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            animation: phoneFloat 3s ease-in-out infinite, phoneIn 0.8s ease-out forwards;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+        
+        @keyframes phoneFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+        
+        @keyframes phoneIn {
+            0% { opacity: 0; transform: scale(0.5) translateY(50px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        
+        .phone-icon svg {
+            width: 50px;
+            height: 50px;
+            color: var(--primary);
+        }
+        
+        .how-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+            opacity: 0;
+            animation: textIn 0.6s ease-out 0.3s forwards;
+        }
+        
+        @keyframes textIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        
+        .how-header p {
+            font-size: 1.2rem;
+            text-align: center;
+            max-width: 600px;
+            color: rgba(255, 255, 255, 0.9);
+            opacity: 0;
+            animation: textIn 0.6s ease-out 0.5s forwards;
+        }
+        
+        .how-content {
+            padding: 60px 6% 80px;
+            background: transparent;
+        }
+        
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .step-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 2rem;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px) scale(0.95);
+            transition: all 0.5s ease;
+            box-shadow: 0 10px 40px rgba(233, 30, 99, 0.1);
+            border: 2px solid transparent;
+        }
+        
+        .step-card.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        
+        .step-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 20px 60px rgba(233, 30, 99, 0.2);
+        }
+        
+        .step-icon-wrapper {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #E91E63, #FF6B35);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            animation: iconPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .step-number-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #E91E63, #FF6B35);
+            color: var(--white);
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .step-card h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: #1A1A1A;
+        }
+        
+        .step-card p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        
+        .cta-section {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(180deg, transparent, rgba(233, 30, 99, 0.08));
+            border-radius: 24px;
+            margin-top: 20px;
+        }
+        
+        .cta-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #1A1A1A;
+        }
+        
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #E91E63, #FF6B35);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(233, 30, 99, 0.4);
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(233, 30, 99, 0.5);
+        }
+        
+        .download-btn svg {
+            width: 24px;
+            height: 24px;
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: textIn 0.6s ease-out 1s forwards;
+        }
+        
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(233, 30, 99, 0.4);
+        }
+        
+        @media (max-width: 1024px) {
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .how-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="how-header">
+        <div class="hearts">
+            <span class="heart">❤️</span>
+            <span class="heart">💕</span>
+            <span class="heart">💗</span>
+            <span class="heart">✨</span>
+            <span class="heart">💖</span>
+            <span class="heart">💝</span>
+        </div>
+        
+        <div class="phone-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/>
+            </svg>
+        </div>
+        
+        <h1>Comment ça marche ?</h1>
+        <p>Découvre comment utiliser YouLuve en 6 étapes simples</p>
+    </section>
+    
+    <section class="how-content">
+        <div class="steps-grid">
+            <div class="step-card" data-animate>
+                <div class="step-icon-wrapper">📲</div>
+                <span class="step-number-badge">Étape 1</span>
+                <h2>Télécharger YouLuve</h2>
+                <p>Installe gratuitement l'application YouLuve depuis le Google Play Store sur ton smartphone.</p>
+            </div>
+            
+            <div class="step-card" data-animate>
+                <div class="step-icon-wrapper">👋</div>
+                <span class="step-number-badge">Étape 2</span>
+                <h2>Bienvenue sur YouLuve</h2>
+                <p>Découvre l'interface intuitive de l'application et familiarize-toi avec toutes les fonctionnalités.</p>
+            </div>
+            
+            <div class="step-card" data-animate>
+                <div class="step-icon-wrapper">📝</div>
+                <span class="step-number-badge">Étape 3</span>
+                <h2>Créez votre compte</h2>
+                <p>Inscris-toi en quelques secondes avec ton numéro de téléphone et crée ton profil attractif.</p>
+            </div>
+            
+            <div class="step-card" data-animate>
+                <div class="step-icon-wrapper">❓</div>
+                <span class="step-number-badge">Étape 4</span>
+                <h2>Répondez aux questionnaires</h2>
+                <p>Réponds à nos questions sur tes préférences, tes intérêts et ce que tu cherches chez ton partenaire idéal.</p>
+            </div>
+            
+            <div class="step-card" data-animate>
+                <div class="step-icon-wrapper">📊</div>
+                <span class="step-number-badge">Étape 5</span>
+                <h2>Découvrez votre score</h2>
+                <p>Notre algorithme calcule ton score de compatibilité et te propose des profils qui te correspondent vraiment.</p>
+            </div>
+            
+            <div class="step-card" data-animate>
+                <div class="step-icon-wrapper">💕</div>
+                <span class="step-number-badge">Étape 6</span>
+                <h2>Commencez à matcher</h2>
+                <p>Swipe, discute avec tes matches et commence ton aventure romantique pour trouver l'amour véritable.</p>
+            </div>
+        </div>
+        
+        <div class="cta-section">
+            <h3>Prêt à trouver l'amour ?</h3>
+            <a href="https://play.google.com/store/apps/details?id=youluve.com" class="download-btn">
+                <svg xmlns="http://www3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3.609 1.814L13.792 12 3.609 22.186a.996.996 0 01-.609-.92V2.734a.5.5 01.609-.92zm10.891 10.693l-2.705 2.705L9.795 13.5a1.004 1.004 0 00-.293-.707v-1.5l2.125-2.125-3.5 3.5L18.5 9.5l-4-4.543v1.05zM14.5 12.5l-2.5 2.5 2.5 2.5 2.5-2.5-2.5-2.5z"/>
+                </svg>
+                Télécharger sur Play Store
+            </a>
+            
+            <div style="text-align: center;">
+                <a href="index.html" class="back-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                    </svg>
+                    Retour à l'accueil
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        
+        document.querySelectorAll('[data-animate]').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
